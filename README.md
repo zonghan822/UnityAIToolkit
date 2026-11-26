@@ -2,10 +2,15 @@
 
 Behavior trees and utility AI for Unity, with the editor tools to build, watch and debug them.
 
-<!-- Replace these with GIFs recorded from the demo scenes (see "Recording the media" below) -->
-| Behavior Editor with live node state | Utility scores in the scene | AI Debugger timeline |
-|---|---|---|
-| ![Behavior Editor](Documentation~/media/behavior-editor.gif) | ![Utility scores](Documentation~/media/utility-scores.gif) | ![AI Debugger](Documentation~/media/debugger.gif) |
+![Utility scores, the Behavior Editor and the AI Debugger running together](Documentation~/media/utility_ai_plugin.gif)
+
+*A utility soldier scoring its options live in the scene, while the Behavior Editor highlights the running branch and the AI Debugger shows its perception, movement and timeline.*
+
+## Videos
+
+| Milestone 1: Behavior trees and the AI Debugger | Milestone 2: Utility AI, Subtrees, and Simulator|
+|---|---|
+| [![Milestone 1](https://img.youtube.com/vi/ylDLVlmWuts/hqdefault.jpg)](https://youtu.be/ylDLVlmWuts) | [![Milestone 2](https://img.youtube.com/vi/fOv9l5Ud1kU/hqdefault.jpg)](https://youtu.be/fOv9l5Ud1kU) |
 
 Built for my team's student game project, where it runs the enemies, and also used for the bots in the
 [Simulator](Packages/com.aitoolkit.simulator/README.md) add-on.
@@ -122,9 +127,12 @@ public class ReloadWeapon : ActionNode {
 UtilityInputs.Register("Ammo %", agent => agent.GetComponent<Weapon>().AmmoFraction);
 ```
 
-## Recording the media
+## AI declaration
 
-The GIFs at the top go in `Documentation~/media/` (the `~` keeps Unity from importing them).
+This toolkit was built with the help of generative AI: [Claude Code](https://claude.com/claude-code) by Anthropic
+was used throughout development to write and refactor code, debug, and draft documentation.
+
+I designed the toolkit and its features, directed the work, and reviewed and tested the results in Unity.
 
 ## License
 
