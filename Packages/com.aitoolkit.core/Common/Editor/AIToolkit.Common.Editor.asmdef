@@ -1,0 +1,18 @@
+{
+    "name": "AIToolkit.Common.Editor",
+    "rootNamespace": "AIToolkit.Common.Editor",
+    "references": [
+        "AIToolkit.Common"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

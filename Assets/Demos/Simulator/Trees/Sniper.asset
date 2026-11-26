@@ -1,0 +1,218 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1049a98ac00918e46bad2a1737ed2ae2, type: 3}
+  m_Name: Sniper
+  m_EditorClassIdentifier: AIToolkit::AIToolkit.BehaviorTreeAsset
+  nodes:
+  - rid: 3241973905894408192
+  - rid: 3241973905894408193
+  - rid: 3241973905894408194
+  - rid: 3241973905894408195
+  - rid: 3241973905894408196
+  - rid: 3241973905894408197
+  - rid: 3241973905894408198
+  - rid: 3241973905894408199
+  - rid: 3241973905894408200
+  - rid: 3241973905894408201
+  - rid: 3241973905894408202
+  - rid: 3241973905894408203
+  - rid: 3241973905894408204
+  - rid: 3241973905894408205
+  - rid: 3241973905894408206
+  - rid: 3241973905894408207
+  rootGuid: 3cc3cd1e7f984c55bccf94c663b47851
+  description: 'Red Sniper: holds the nest and scans left and right, shooting anyone in sight from far away.'
+  references:
+    version: 2
+    RefIds:
+    - rid: 3241973905894408192
+      type: {class: Selector, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: 3cc3cd1e7f984c55bccf94c663b47851
+        position: {x: 879.75, y: 0}
+        childGuids:
+        - c251255c2eba4f6c825c14fba7d103a4
+        - ffbc168b2e66440284432db7f79fdb71
+        breakpoint: 0
+        title: Sniper
+        comment: Left branches interrupt the ones to their right
+    - rid: 3241973905894408193
+      type: {class: Sequence, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: c251255c2eba4f6c825c14fba7d103a4
+        position: {x: 331.5, y: 110}
+        childGuids:
+        - 2d75a31681e6499d901902b6fdd3ace3
+        - d678da0107da4f9a9bf703882f094920
+        - 0230f71b75aa4f57b976b3a02f9c393d
+        breakpoint: 0
+        title: Fight
+        comment: 'Opponent in sight and in range: aim, and shoot when the cooldown allows'
+        recheckConditions: 1
+    - rid: 3241973905894408194
+      type: {class: CanSeeTarget, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: 2d75a31681e6499d901902b6fdd3ace3
+        position: {x: 0, y: 220}
+        childGuids: []
+        breakpoint: 0
+        title: 
+        comment: 
+    - rid: 3241973905894408195
+      type: {class: IsTargetInRange, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: d678da0107da4f9a9bf703882f094920
+        position: {x: 204, y: 220}
+        childGuids: []
+        breakpoint: 0
+        title: 
+        comment: 
+        range: 35
+    - rid: 3241973905894408196
+      type: {class: Selector, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: 0230f71b75aa4f57b976b3a02f9c393d
+        position: {x: 663, y: 220}
+        childGuids:
+        - 5fcf6690419746129ada5abb10132430
+        - 790ac5c926944037b0798ace4dda3d1f
+        breakpoint: 0
+        title: Fire Or Aim
+        comment: 
+    - rid: 3241973905894408197
+      type: {class: Cooldown, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: 5fcf6690419746129ada5abb10132430
+        position: {x: 510, y: 330}
+        childGuids:
+        - d1fc4287ced24f9eaf7504a6182027a6
+        breakpoint: 0
+        title: Fire Interval
+        comment: 
+        seconds: 0.9
+    - rid: 3241973905894408198
+      type: {class: Sequence, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: d1fc4287ced24f9eaf7504a6182027a6
+        position: {x: 510, y: 440}
+        childGuids:
+        - 7d4c8c15009d44a4b4390d3de81656c0
+        - da7f754d69ed43379cd75d8c5070596f
+        breakpoint: 0
+        title: Shoot
+        comment: Get the view on the target (or nearly), then press the Attack action
+        recheckConditions: 1
+    - rid: 3241973905894408199
+      type: {class: AimAtTarget, ns: AIToolkit.Simulation, asm: AIToolkit.Simulator}
+      data:
+        guid: 7d4c8c15009d44a4b4390d3de81656c0
+        position: {x: 408, y: 550}
+        childGuids: []
+        breakpoint: 0
+        title: Line Up
+        comment: 
+        keepAiming: 0
+        timeout: 0.6
+    - rid: 3241973905894408200
+      type: {class: PressAction, ns: AIToolkit.Simulation, asm: AIToolkit.Simulator}
+      data:
+        guid: da7f754d69ed43379cd75d8c5070596f
+        position: {x: 612, y: 550}
+        childGuids: []
+        breakpoint: 0
+        title: Fire
+        comment: 
+        holdSeconds: 0
+        action: Attack
+    - rid: 3241973905894408201
+      type: {class: AimAtTarget, ns: AIToolkit.Simulation, asm: AIToolkit.Simulator}
+      data:
+        guid: 790ac5c926944037b0798ace4dda3d1f
+        position: {x: 816, y: 330}
+        childGuids: []
+        breakpoint: 0
+        title: Aim
+        comment: 
+        keepAiming: 1
+        timeout: 0
+    - rid: 3241973905894408202
+      type: {class: Sequence, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: ffbc168b2e66440284432db7f79fdb71
+        position: {x: 1428, y: 110}
+        childGuids:
+        - 8adf972609584b4596f51e1aa7e062ac
+        - 35922ccddc7940098a0f92dbf39c9530
+        - 5330b2b1a8a44a449e203dcb84bd57f6
+        - a2e214579fec4d62a78fc4f393fb97f1
+        - a9cabfac7287422db790a4b480dccd33
+        breakpoint: 0
+        title: Hold The Nest
+        comment: 
+        recheckConditions: 1
+    - rid: 3241973905894408203
+      type: {class: MoveToPoint, ns: AIToolkit.Simulation, asm: AIToolkit.Simulator}
+      data:
+        guid: 8adf972609584b4596f51e1aa7e062ac
+        position: {x: 1020, y: 220}
+        childGuids: []
+        breakpoint: 0
+        title: Go To Nest
+        comment: 
+        point: Red Nest
+        run: 0
+    - rid: 3241973905894408204
+      type: {class: TurnView, ns: AIToolkit.Simulation, asm: AIToolkit.Simulator}
+      data:
+        guid: 35922ccddc7940098a0f92dbf39c9530
+        position: {x: 1224, y: 220}
+        childGuids: []
+        breakpoint: 0
+        title: Scan Right
+        comment: 
+        yaw: 60
+        pitch: 0
+        timeout: 3
+    - rid: 3241973905894408205
+      type: {class: Wait, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: 5330b2b1a8a44a449e203dcb84bd57f6
+        position: {x: 1428, y: 220}
+        childGuids: []
+        breakpoint: 0
+        title: 
+        comment: 
+        duration: 1.5
+        randomDeviation: 0
+    - rid: 3241973905894408206
+      type: {class: TurnView, ns: AIToolkit.Simulation, asm: AIToolkit.Simulator}
+      data:
+        guid: a2e214579fec4d62a78fc4f393fb97f1
+        position: {x: 1632, y: 220}
+        childGuids: []
+        breakpoint: 0
+        title: Scan Left
+        comment: 
+        yaw: -60
+        pitch: 0
+        timeout: 3
+    - rid: 3241973905894408207
+      type: {class: Wait, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: a9cabfac7287422db790a4b480dccd33
+        position: {x: 1836, y: 220}
+        childGuids: []
+        breakpoint: 0
+        title: 
+        comment: 
+        duration: 1.5
+        randomDeviation: 0

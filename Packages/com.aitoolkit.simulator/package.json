@@ -1,0 +1,14 @@
+{
+  "name": "com.aitoolkit.simulator",
+  "version": "1.0.0",
+  "displayName": "AI Toolkit Simulator",
+  "description": "Simulated players driven by behavior trees: fill a scene with bots that press the same inputs a person would (through the Input System) to playtest levels, stress-test AI and record repeatable scenarios. Requires AI Toolkit.",
+  "unity": "6000.0",
+  "author": { "name": "Law Zong Han" },
+  "license": "MIT",
+  "keywords": [ "ai", "simulation", "playtesting", "bots", "input system" ],
+  "dependencies": {
+    "com.aitoolkit.core": "1.0.0",
+    "com.unity.inputsystem": "1.20.0"
+  }
+}

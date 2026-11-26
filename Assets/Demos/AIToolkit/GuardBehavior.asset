@@ -1,0 +1,224 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1049a98ac00918e46bad2a1737ed2ae2, type: 3}
+  m_Name: GuardBehavior
+  m_EditorClassIdentifier: AIToolkit::AIToolkit.BehaviorTreeAsset
+  nodes:
+  - rid: 6946340147131842560
+  - rid: 6946340147131842561
+  - rid: 6946340147131842562
+  - rid: 6946340147131842563
+  - rid: 6946340147131842564
+  - rid: 6946340147131842565
+  - rid: 6946340147131842566
+  - rid: 6946340147131842567
+  - rid: 6946340147131842568
+  - rid: 6946340147131842569
+  - rid: 6946340147131842570
+  - rid: 6946340147131842571
+  - rid: 6946340147131842572
+  - rid: 6946340147131842573
+  - rid: 6946340147131842574
+  - rid: 6946340147131842575
+  - rid: 6946340147131842576
+  rootGuid: f31242d90d2749a69d742f081d99d556
+  description: 'Demo guard: attack if close, chase if visible, investigate the last place the player was seen, otherwise patrol.'
+  references:
+    version: 2
+    RefIds:
+    - rid: 6946340147131842560
+      type: {class: Selector, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: f31242d90d2749a69d742f081d99d556
+        position: {x: 1071, y: 0}
+        childGuids:
+        - c20949bb3a2b429186830df43561381e
+        - 9a5fb590c6824ee980b4d887249d1faf
+        - e61e701af0f14f98b8a3adba91bffc70
+        - f8eb2ea0d85f400ea9f4e6626c32e826
+        breakpoint: 0
+        title: Guard Brain
+        comment: Top branches have priority and interrupt the ones to their right.
+    - rid: 6946340147131842561
+      type: {class: Sequence, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: c20949bb3a2b429186830df43561381e
+        position: {x: 204, y: 110}
+        childGuids:
+        - 6b298f0851294c4788dc9c604cba5bc9
+        - 2fb77189ce674fa0bfaaa4af6ad87953
+        - 700702e031624df0a67546fe6c32b5fd
+        breakpoint: 0
+        title: Attack
+        comment: Player visible and within reach
+        recheckConditions: 1
+    - rid: 6946340147131842562
+      type: {class: CanSeeTarget, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: 6b298f0851294c4788dc9c604cba5bc9
+        position: {x: 0, y: 220}
+        childGuids: []
+        breakpoint: 0
+        title: 
+        comment: 
+    - rid: 6946340147131842563
+      type: {class: IsTargetInRange, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: 2fb77189ce674fa0bfaaa4af6ad87953
+        position: {x: 204, y: 220}
+        childGuids: []
+        breakpoint: 0
+        title: 
+        comment: 
+        range: 1.8
+    - rid: 6946340147131842564
+      type: {class: Cooldown, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: 700702e031624df0a67546fe6c32b5fd
+        position: {x: 410, y: 220}
+        childGuids:
+        - 3c356221b4d146fca3121378b8c8f116
+        breakpoint: 0
+        title: 
+        comment: 
+        seconds: 1
+    - rid: 6946340147131842565
+      type: {class: AttackTarget, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: 3c356221b4d146fca3121378b8c8f116
+        position: {x: 408, y: 330}
+        childGuids: []
+        breakpoint: 0
+        title: Swing
+        comment: 
+        windUp: 0.4
+        sendTo: 0
+    - rid: 6946340147131842566
+      type: {class: Sequence, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: 9a5fb590c6824ee980b4d887249d1faf
+        position: {x: 714, y: 110}
+        childGuids:
+        - 57005e5515f24fa2b92fe301d5a0c837
+        - e02cd8138fe94697ae053b33106b8808
+        breakpoint: 0
+        title: Chase
+        comment: Run at the player while they are in sight
+        recheckConditions: 1
+    - rid: 6946340147131842567
+      type: {class: CanSeeTarget, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: 57005e5515f24fa2b92fe301d5a0c837
+        position: {x: 612, y: 220}
+        childGuids: []
+        breakpoint: 0
+        title: 
+        comment: 
+    - rid: 6946340147131842568
+      type: {class: ChaseTarget, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: e02cd8138fe94697ae053b33106b8808
+        position: {x: 816, y: 220}
+        childGuids: []
+        breakpoint: 0
+        title: 
+        comment: 
+        stopDistance: 1.5
+    - rid: 6946340147131842569
+      type: {class: Sequence, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: e61e701af0f14f98b8a3adba91bffc70
+        position: {x: 1326, y: 110}
+        childGuids:
+        - 41ae52dd9a5c41bf81590b282e4df9ec
+        - 4cc2b6a2a7f74b68a979d900d60bed0f
+        - d4edb0c31d11464ba340395e8ad04f20
+        - 22f9da7296964df88e71495e30888572
+        breakpoint: 0
+        title: Investigate
+        comment: 'Lost sight: search where they were last seen'
+        recheckConditions: 1
+    - rid: 6946340147131842570
+      type: {class: HasBlackboardKey, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: 41ae52dd9a5c41bf81590b282e4df9ec
+        position: {x: 1020, y: 220}
+        childGuids: []
+        breakpoint: 0
+        title: Has Lead?
+        comment: 
+        key: LastKnownPosition
+    - rid: 6946340147131842571
+      type: {class: MoveToBlackboardPosition, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: 4cc2b6a2a7f74b68a979d900d60bed0f
+        position: {x: 1224, y: 220}
+        childGuids: []
+        breakpoint: 0
+        title: Go To Last Seen
+        comment: 
+        key: LastKnownPosition
+        run: 1
+    - rid: 6946340147131842572
+      type: {class: LookAround, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: d4edb0c31d11464ba340395e8ad04f20
+        position: {x: 1428, y: 220}
+        childGuids: []
+        breakpoint: 0
+        title: 
+        comment: 
+        duration: 3
+        sweepAngle: 120
+    - rid: 6946340147131842573
+      type: {class: ClearBlackboardKey, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: 22f9da7296964df88e71495e30888572
+        position: {x: 1632, y: 220}
+        childGuids: []
+        breakpoint: 0
+        title: Give Up
+        comment: 
+        key: LastKnownPosition
+    - rid: 6946340147131842574
+      type: {class: Sequence, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: f8eb2ea0d85f400ea9f4e6626c32e826
+        position: {x: 1938, y: 110}
+        childGuids:
+        - aa409f6d367848179c3098e795feb58e
+        - 82c1cb0fe21c43fbb5e89e2dd2ed98a1
+        breakpoint: 0
+        title: Patrol
+        comment: 'Default: walk the waypoint loop'
+        recheckConditions: 1
+    - rid: 6946340147131842575
+      type: {class: PatrolToNextWaypoint, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: aa409f6d367848179c3098e795feb58e
+        position: {x: 1836, y: 220}
+        childGuids: []
+        breakpoint: 0
+        title: 
+        comment: 
+        run: 0
+    - rid: 6946340147131842576
+      type: {class: Wait, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: 82c1cb0fe21c43fbb5e89e2dd2ed98a1
+        position: {x: 2040, y: 220}
+        childGuids: []
+        breakpoint: 0
+        title: Pause
+        comment: 
+        duration: 1.2
+        randomDeviation: 0.5

@@ -1,0 +1,16 @@
+{
+  "name": "com.aitoolkit.core",
+  "version": "1.0.0",
+  "displayName": "AI Toolkit",
+  "description": "Behavior trees and utility AI for Unity: a visual Behavior Editor with live node state, an AI Debugger with a scrubbable timeline and scene overlays, reusable subtrees with overrides, utility selectors with response curves, and a library of navigation, perception and combat nodes.",
+  "unity": "6000.0",
+  "author": { "name": "Law Zong Han" },
+  "license": "MIT",
+  "keywords": [ "ai", "behavior tree", "utility ai", "debugger", "navmesh" ],
+  "dependencies": {
+    "com.unity.modules.ai": "1.0.0",
+    "com.unity.modules.animation": "1.0.0",
+    "com.unity.modules.imgui": "1.0.0",
+    "com.unity.modules.physics": "1.0.0"
+  }
+}

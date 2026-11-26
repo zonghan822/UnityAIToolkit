@@ -1,0 +1,23 @@
+{
+    "name": "AIToolkit.Simulator.Editor",
+    "rootNamespace": "AIToolkit.Simulation.Editor",
+    "references": [
+        "AIToolkit.Simulator",
+        "AIToolkit",
+        "AIToolkit.Editor",
+        "AIToolkit.Common",
+        "AIToolkit.Common.Editor",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,318 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1049a98ac00918e46bad2a1737ed2ae2, type: 3}
+  m_Name: Runner
+  m_EditorClassIdentifier: AIToolkit::AIToolkit.BehaviorTreeAsset
+  nodes:
+  - rid: 3241973905894408208
+  - rid: 3241973905894408209
+  - rid: 3241973905894408210
+  - rid: 3241973905894408211
+  - rid: 3241973905894408212
+  - rid: 3241973905894408213
+  - rid: 3241973905894408214
+  - rid: 3241973905894408215
+  - rid: 3241973905894408216
+  - rid: 3241973905894408217
+  - rid: 3241973905894408218
+  - rid: 3241973905894408219
+  - rid: 3241973905894408220
+  - rid: 3241973905894408221
+  - rid: 3241973905894408222
+  - rid: 3241973905894408223
+  - rid: 3241973905894408224
+  - rid: 3241973905894408225
+  - rid: 3241973905894408226
+  - rid: 3241973905894408227
+  - rid: 3241973905894408228
+  - rid: 3241973905894408229
+  - rid: 3241973905894408230
+  - rid: 3241973905894408231
+  rootGuid: d2e32656a22842788dbafb92ceb2818d
+  description: 'Red Runner: sprints the east lane, jumping the hurdles (Press Key / Press Action), and fights anyone close.'
+  references:
+    version: 2
+    RefIds:
+    - rid: 3241973905894408208
+      type: {class: Selector, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: d2e32656a22842788dbafb92ceb2818d
+        position: {x: 1338.75, y: 0}
+        childGuids:
+        - b0d203ac6eaa4b169d119df4c912c2a9
+        - ce24ca9d3c1447c3bb0ccf4bc7f25989
+        breakpoint: 0
+        title: Runner
+        comment: Left branches interrupt the ones to their right
+    - rid: 3241973905894408209
+      type: {class: Sequence, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: b0d203ac6eaa4b169d119df4c912c2a9
+        position: {x: 331.5, y: 110}
+        childGuids:
+        - a0cec658c60f4a53b805e6188ba80376
+        - bb36074c31f94fa49ed580fb571056ab
+        - 311b696261184aa791ee28c2fa1ba9b0
+        breakpoint: 0
+        title: Fight
+        comment: 'Opponent in sight and in range: aim, and shoot when the cooldown allows'
+        recheckConditions: 1
+    - rid: 3241973905894408210
+      type: {class: CanSeeTarget, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: a0cec658c60f4a53b805e6188ba80376
+        position: {x: 0, y: 220}
+        childGuids: []
+        breakpoint: 0
+        title: 
+        comment: 
+    - rid: 3241973905894408211
+      type: {class: IsTargetInRange, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: bb36074c31f94fa49ed580fb571056ab
+        position: {x: 204, y: 220}
+        childGuids: []
+        breakpoint: 0
+        title: 
+        comment: 
+        range: 14
+    - rid: 3241973905894408212
+      type: {class: Selector, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: 311b696261184aa791ee28c2fa1ba9b0
+        position: {x: 663, y: 220}
+        childGuids:
+        - f95c308733944fc29220cf11896fca51
+        - 688dfcd765fb4268aa0222902d03a7a4
+        breakpoint: 0
+        title: Fire Or Aim
+        comment: 
+    - rid: 3241973905894408213
+      type: {class: Cooldown, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: f95c308733944fc29220cf11896fca51
+        position: {x: 510, y: 330}
+        childGuids:
+        - e1da2415d1b74dbd9aace6cf80bd7b57
+        breakpoint: 0
+        title: Fire Interval
+        comment: 
+        seconds: 0.4
+    - rid: 3241973905894408214
+      type: {class: Sequence, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: e1da2415d1b74dbd9aace6cf80bd7b57
+        position: {x: 510, y: 440}
+        childGuids:
+        - 9f58e6f096364e7b955df178d4ec8d21
+        - ab26f505f7084224891959cd5f944c86
+        breakpoint: 0
+        title: Shoot
+        comment: Get the view on the target (or nearly), then press the Attack action
+        recheckConditions: 1
+    - rid: 3241973905894408215
+      type: {class: AimAtTarget, ns: AIToolkit.Simulation, asm: AIToolkit.Simulator}
+      data:
+        guid: 9f58e6f096364e7b955df178d4ec8d21
+        position: {x: 408, y: 550}
+        childGuids: []
+        breakpoint: 0
+        title: Line Up
+        comment: 
+        keepAiming: 0
+        timeout: 0.6
+    - rid: 3241973905894408216
+      type: {class: PressAction, ns: AIToolkit.Simulation, asm: AIToolkit.Simulator}
+      data:
+        guid: ab26f505f7084224891959cd5f944c86
+        position: {x: 612, y: 550}
+        childGuids: []
+        breakpoint: 0
+        title: Fire
+        comment: 
+        holdSeconds: 0
+        action: Attack
+    - rid: 3241973905894408217
+      type: {class: AimAtTarget, ns: AIToolkit.Simulation, asm: AIToolkit.Simulator}
+      data:
+        guid: 688dfcd765fb4268aa0222902d03a7a4
+        position: {x: 816, y: 330}
+        childGuids: []
+        breakpoint: 0
+        title: Aim
+        comment: 
+        keepAiming: 1
+        timeout: 0
+    - rid: 3241973905894408218
+      type: {class: Parallel, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: ce24ca9d3c1447c3bb0ccf4bc7f25989
+        position: {x: 2346, y: 110}
+        childGuids:
+        - a200553a02b847219bb982cad1493ee7
+        - fab3521fa32b42ce9338862f64210313
+        breakpoint: 0
+        title: Sprint Lap
+        comment: Run the lap while holding the Sprint action
+        successPolicy: 1
+    - rid: 3241973905894408219
+      type: {class: Sequence, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: a200553a02b847219bb982cad1493ee7
+        position: {x: 1836, y: 220}
+        childGuids:
+        - ee93d2e2102b400180a0d8b241c24045
+        - fd1b38f16c344761a557930ee42e479e
+        - acf3aa01f9204945827d5b52793a540e
+        - b430129ff52844d0969319c7a757af7b
+        - 874388f4d5d84803ad38f068d0180926
+        - 4a2b81ed6be14cd288843f22dc63e242
+        - 8793607cc4a74046a6f3b161cbdd220f
+        breakpoint: 0
+        title: Lap
+        comment: Up the lane over both hurdles, back through the middle
+        recheckConditions: 1
+        resumeAfterInterrupt: 1
+    - rid: 3241973905894408220
+      type: {class: PressAction, ns: AIToolkit.Simulation, asm: AIToolkit.Simulator}
+      data:
+        guid: fab3521fa32b42ce9338862f64210313
+        position: {x: 2856, y: 220}
+        childGuids: []
+        breakpoint: 0
+        title: Hold Sprint
+        comment: 
+        holdSeconds: -1
+        action: Sprint
+    - rid: 3241973905894408221
+      type: {class: MoveToPoint, ns: AIToolkit.Simulation, asm: AIToolkit.Simulator}
+      data:
+        guid: ee93d2e2102b400180a0d8b241c24045
+        position: {x: 1020, y: 330}
+        childGuids: []
+        breakpoint: 0
+        title: To Lane South
+        comment: 
+        point: Lane South
+        run: 1
+    - rid: 3241973905894408222
+      type: {class: MoveToPoint, ns: AIToolkit.Simulation, asm: AIToolkit.Simulator}
+      data:
+        guid: fd1b38f16c344761a557930ee42e479e
+        position: {x: 1224, y: 330}
+        childGuids: []
+        breakpoint: 0
+        title: To Hurdle 1 Run-up
+        comment: 
+        point: Hurdle 1 Run-up
+        run: 1
+    - rid: 3241973905894408223
+      type: {class: Parallel, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: acf3aa01f9204945827d5b52793a540e
+        position: {x: 1530, y: 330}
+        childGuids:
+        - fa7abbc2d04a4903b7fcbeeefea84100
+        - 1b78deeb06714a5fabb7d5ba163d9a91
+        breakpoint: 0
+        title: Jump Hurdle 1
+        comment: Keep moving forward and tap Space
+        successPolicy: 0
+    - rid: 3241973905894408224
+      type: {class: MoveInput, ns: AIToolkit.Simulation, asm: AIToolkit.Simulator}
+      data:
+        guid: fa7abbc2d04a4903b7fcbeeefea84100
+        position: {x: 1428, y: 440}
+        childGuids: []
+        breakpoint: 0
+        title: Forward
+        comment: 
+        input: {x: 0, y: 1}
+        duration: 1
+    - rid: 3241973905894408225
+      type: {class: PressKey, ns: AIToolkit.Simulation, asm: AIToolkit.Simulator}
+      data:
+        guid: 1b78deeb06714a5fabb7d5ba163d9a91
+        position: {x: 1632, y: 440}
+        childGuids: []
+        breakpoint: 0
+        title: Space
+        comment: 
+        holdSeconds: 0
+        key: 1
+    - rid: 3241973905894408226
+      type: {class: MoveToPoint, ns: AIToolkit.Simulation, asm: AIToolkit.Simulator}
+      data:
+        guid: b430129ff52844d0969319c7a757af7b
+        position: {x: 1836, y: 330}
+        childGuids: []
+        breakpoint: 0
+        title: To Hurdle 2 Run-up
+        comment: 
+        point: Hurdle 2 Run-up
+        run: 1
+    - rid: 3241973905894408227
+      type: {class: Parallel, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: 874388f4d5d84803ad38f068d0180926
+        position: {x: 2142, y: 330}
+        childGuids:
+        - 89244208e9a64aa1be3fba0d7491c092
+        - cfe6c1cf41604fc0a7d78ead62d691ad
+        breakpoint: 0
+        title: Jump Hurdle 2
+        comment: Same jump, pressing the Jump action instead of a named key
+        successPolicy: 0
+    - rid: 3241973905894408228
+      type: {class: MoveInput, ns: AIToolkit.Simulation, asm: AIToolkit.Simulator}
+      data:
+        guid: 89244208e9a64aa1be3fba0d7491c092
+        position: {x: 2040, y: 440}
+        childGuids: []
+        breakpoint: 0
+        title: Forward
+        comment: 
+        input: {x: 0, y: 1}
+        duration: 1
+    - rid: 3241973905894408229
+      type: {class: PressAction, ns: AIToolkit.Simulation, asm: AIToolkit.Simulator}
+      data:
+        guid: cfe6c1cf41604fc0a7d78ead62d691ad
+        position: {x: 2244, y: 440}
+        childGuids: []
+        breakpoint: 0
+        title: Jump
+        comment: 
+        holdSeconds: 0
+        action: Jump
+    - rid: 3241973905894408230
+      type: {class: MoveToPoint, ns: AIToolkit.Simulation, asm: AIToolkit.Simulator}
+      data:
+        guid: 4a2b81ed6be14cd288843f22dc63e242
+        position: {x: 2448, y: 330}
+        childGuids: []
+        breakpoint: 0
+        title: To Lane North
+        comment: 
+        point: Lane North
+        run: 1
+    - rid: 3241973905894408231
+      type: {class: MoveToPoint, ns: AIToolkit.Simulation, asm: AIToolkit.Simulator}
+      data:
+        guid: 8793607cc4a74046a6f3b161cbdd220f
+        position: {x: 2652, y: 330}
+        childGuids: []
+        breakpoint: 0
+        title: To Mid
+        comment: 
+        point: Mid
+        run: 1

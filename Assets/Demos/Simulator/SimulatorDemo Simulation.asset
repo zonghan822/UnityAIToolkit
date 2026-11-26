@@ -1,0 +1,270 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 279639d661d70b94f90f09f5a5ef1666, type: 3}
+  m_Name: SimulatorDemo Simulation
+  m_EditorClassIdentifier: AIToolkit.Simulator::AIToolkit.Simulation.SimulatorProfile
+  sceneGuid: 901f5aa108807214fb159a4e0fd7e9db
+  scenePath: Assets/Demos/Simulator/SimulatorDemo.unity
+  players:
+  - include: 1
+    target: 0
+    player:
+      path: Red Sniper
+      editorId: GlobalObjectId_V1-2-901f5aa108807214fb159a4e0fd7e9db-1575827768-0
+    playerNumber: 0
+    nameContains: 
+    prefab: {fileID: 0}
+    behaviorTree: {fileID: 11400000, guid: 30840d5cbd929594d93d65226b942fbf, type: 2}
+    startAs: 0
+    waypoints: []
+    settings:
+      displayName: 
+      controlScheme: KeyboardMouse
+      humanControlScheme: 
+      moveAction: 
+      lookAction: 
+      view:
+        path: Red Sniper/View Pivot
+        editorId: GlobalObjectId_V1-2-901f5aa108807214fb159a4e0fd7e9db-2018183687-0
+      viewChild: 
+      watchOnly: []
+      watchOnlyChildren: []
+      lookWhereMoving: 1
+      aimTolerance: 2.5
+      lookResponsiveness: 0.35
+      cornerRadius: 0.5
+      repathInterval: 0.25
+      keyThreshold: 0.38
+      stoppingDistance: 0.6
+    perception:
+      targetLayers:
+        serializedVersion: 2
+        m_Bits: 0
+      targetTag: 
+      viewDistance: 35
+      viewAngle: 120
+      verticalViewAngle: 180
+      eyeHeight: 1.6
+      proximityRadius: 2
+      obstacleMask:
+        serializedVersion: 2
+        m_Bits: 4294967295
+      tickRate: 0
+  - include: 1
+    target: 0
+    player:
+      path: Red Runner
+      editorId: GlobalObjectId_V1-2-901f5aa108807214fb159a4e0fd7e9db-873803934-0
+    playerNumber: 0
+    nameContains: 
+    prefab: {fileID: 0}
+    behaviorTree: {fileID: 11400000, guid: 0ea242e6ad270db4a89f3b3df551308b, type: 2}
+    startAs: 0
+    waypoints: []
+    settings:
+      displayName: 
+      controlScheme: KeyboardMouse
+      humanControlScheme: 
+      moveAction: 
+      lookAction: 
+      view:
+        path: Red Runner/View Pivot
+        editorId: GlobalObjectId_V1-2-901f5aa108807214fb159a4e0fd7e9db-655753694-0
+      viewChild: 
+      watchOnly: []
+      watchOnlyChildren: []
+      lookWhereMoving: 1
+      aimTolerance: 2.5
+      lookResponsiveness: 0.35
+      cornerRadius: 0.5
+      repathInterval: 0.25
+      keyThreshold: 0.38
+      stoppingDistance: 0.6
+    perception:
+      targetLayers:
+        serializedVersion: 2
+        m_Bits: 0
+      targetTag: 
+      viewDistance: 35
+      viewAngle: 120
+      verticalViewAngle: 180
+      eyeHeight: 1.6
+      proximityRadius: 2
+      obstacleMask:
+        serializedVersion: 2
+        m_Bits: 4294967295
+      tickRate: 0
+  - include: 1
+    target: 0
+    player:
+      path: Blue Hunter
+      editorId: GlobalObjectId_V1-2-901f5aa108807214fb159a4e0fd7e9db-322268334-0
+    playerNumber: 0
+    nameContains: 
+    prefab: {fileID: 0}
+    behaviorTree: {fileID: 11400000, guid: de6a29a74879ffc4e8dd522e3db0c504, type: 2}
+    startAs: 0
+    waypoints:
+    - path: Blue Hunter Waypoints/Waypoint 1
+      editorId: GlobalObjectId_V1-2-901f5aa108807214fb159a4e0fd7e9db-1606235093-0
+    - path: Blue Hunter Waypoints/Waypoint 2
+      editorId: GlobalObjectId_V1-2-901f5aa108807214fb159a4e0fd7e9db-1403207746-0
+    - path: Blue Hunter Waypoints/Waypoint 3
+      editorId: GlobalObjectId_V1-2-901f5aa108807214fb159a4e0fd7e9db-613477497-0
+    - path: Blue Hunter Waypoints/Waypoint 4
+      editorId: GlobalObjectId_V1-2-901f5aa108807214fb159a4e0fd7e9db-660785894-0
+    settings:
+      displayName: 
+      controlScheme: KeyboardMouse
+      humanControlScheme: 
+      moveAction: 
+      lookAction: 
+      view:
+        path: Blue Hunter/View Pivot
+        editorId: GlobalObjectId_V1-2-901f5aa108807214fb159a4e0fd7e9db-487997697-0
+      viewChild: 
+      watchOnly: []
+      watchOnlyChildren: []
+      lookWhereMoving: 1
+      aimTolerance: 2.5
+      lookResponsiveness: 0.35
+      cornerRadius: 0.5
+      repathInterval: 0.25
+      keyThreshold: 0.38
+      stoppingDistance: 0.6
+    perception:
+      targetLayers:
+        serializedVersion: 2
+        m_Bits: 0
+      targetTag: 
+      viewDistance: 35
+      viewAngle: 120
+      verticalViewAngle: 180
+      eyeHeight: 1.6
+      proximityRadius: 2
+      obstacleMask:
+        serializedVersion: 2
+        m_Bits: 4294967295
+      tickRate: 0
+  - include: 1
+    target: 0
+    player:
+      path: Blue (You)
+      editorId: GlobalObjectId_V1-2-901f5aa108807214fb159a4e0fd7e9db-1849288510-0
+    playerNumber: 0
+    nameContains: 
+    prefab: {fileID: 0}
+    behaviorTree: {fileID: 11400000, guid: de6a29a74879ffc4e8dd522e3db0c504, type: 2}
+    startAs: 1
+    waypoints:
+    - path: Blue Hunter Waypoints/Waypoint 1
+      editorId: GlobalObjectId_V1-2-901f5aa108807214fb159a4e0fd7e9db-1606235093-0
+    - path: Blue Hunter Waypoints/Waypoint 2
+      editorId: GlobalObjectId_V1-2-901f5aa108807214fb159a4e0fd7e9db-1403207746-0
+    - path: Blue Hunter Waypoints/Waypoint 3
+      editorId: GlobalObjectId_V1-2-901f5aa108807214fb159a4e0fd7e9db-613477497-0
+    - path: Blue Hunter Waypoints/Waypoint 4
+      editorId: GlobalObjectId_V1-2-901f5aa108807214fb159a4e0fd7e9db-660785894-0
+    settings:
+      displayName: 
+      controlScheme: KeyboardMouse
+      humanControlScheme: 
+      moveAction: 
+      lookAction: 
+      view:
+        path: Blue (You)/View Pivot
+        editorId: GlobalObjectId_V1-2-901f5aa108807214fb159a4e0fd7e9db-75613451-0
+      viewChild: 
+      watchOnly: []
+      watchOnlyChildren: []
+      lookWhereMoving: 1
+      aimTolerance: 2.5
+      lookResponsiveness: 0.35
+      cornerRadius: 0.5
+      repathInterval: 0.25
+      keyThreshold: 0.38
+      stoppingDistance: 0.6
+    perception:
+      targetLayers:
+        serializedVersion: 2
+        m_Bits: 0
+      targetTag: 
+      viewDistance: 35
+      viewAngle: 120
+      verticalViewAngle: 180
+      eyeHeight: 1.6
+      proximityRadius: 2
+      obstacleMask:
+        serializedVersion: 2
+        m_Bits: 4294967295
+      tickRate: 0
+  - include: 1
+    target: 1
+    player:
+      path: 
+      editorId: 
+    playerNumber: 4
+    nameContains: 
+    prefab: {fileID: 3273045807737065670, guid: 0953a54d22818924b9c5ce1cb9bf67db, type: 3}
+    behaviorTree: {fileID: 11400000, guid: de6a29a74879ffc4e8dd522e3db0c504, type: 2}
+    startAs: 0
+    waypoints:
+    - path: Blue Hunter Waypoints/Waypoint 1
+      editorId: GlobalObjectId_V1-2-901f5aa108807214fb159a4e0fd7e9db-1606235093-0
+    - path: Blue Hunter Waypoints/Waypoint 2
+      editorId: GlobalObjectId_V1-2-901f5aa108807214fb159a4e0fd7e9db-1403207746-0
+    - path: Blue Hunter Waypoints/Waypoint 3
+      editorId: GlobalObjectId_V1-2-901f5aa108807214fb159a4e0fd7e9db-613477497-0
+    - path: Blue Hunter Waypoints/Waypoint 4
+      editorId: GlobalObjectId_V1-2-901f5aa108807214fb159a4e0fd7e9db-660785894-0
+    settings:
+      displayName: Late Joiner (Player 5)
+      controlScheme: KeyboardMouse
+      humanControlScheme: 
+      moveAction: 
+      lookAction: 
+      view:
+        path: 
+        editorId: 
+      viewChild: View Pivot
+      watchOnly: []
+      watchOnlyChildren: []
+      lookWhereMoving: 1
+      aimTolerance: 2.5
+      lookResponsiveness: 0.35
+      cornerRadius: 0.5
+      repathInterval: 0.25
+      keyThreshold: 0.38
+      stoppingDistance: 0.6
+    perception:
+      targetLayers:
+        serializedVersion: 2
+        m_Bits: 0
+      targetTag: 
+      viewDistance: 35
+      viewAngle: 120
+      verticalViewAngle: 180
+      eyeHeight: 1.6
+      proximityRadius: 2
+      obstacleMask:
+        serializedVersion: 2
+        m_Bits: 4294967295
+      tickRate: 0
+  simulateInBuilds: 0
+  inputWhenUnfocused: 1
+  freeCameraKey: 94
+  watchNextKey: 95
+  takeControlKey: 96
+  hudKey: 97
+  debugDrawKey: 98
+  showHud: 1
+  freeCameraSpeed: 10

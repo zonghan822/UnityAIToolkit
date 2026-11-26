@@ -1,0 +1,303 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1049a98ac00918e46bad2a1737ed2ae2, type: 3}
+  m_Name: Hunter
+  m_EditorClassIdentifier: AIToolkit::AIToolkit.BehaviorTreeAsset
+  nodes:
+  - rid: 3241973905894408232
+  - rid: 3241973905894408233
+  - rid: 3241973905894408234
+  - rid: 3241973905894408235
+  - rid: 3241973905894408236
+  - rid: 3241973905894408237
+  - rid: 3241973905894408238
+  - rid: 3241973905894408239
+  - rid: 3241973905894408240
+  - rid: 3241973905894408241
+  - rid: 3241973905894408242
+  - rid: 3241973905894408243
+  - rid: 3241973905894408244
+  - rid: 3241973905894408245
+  - rid: 3241973905894408246
+  - rid: 3241973905894408247
+  - rid: 3241973905894408248
+  - rid: 3241973905894408249
+  - rid: 3241973905894408250
+  - rid: 3241973905894408251
+  - rid: 3241973905894408252
+  - rid: 3241973905894408253
+  - rid: 3241973905894408254
+  rootGuid: b5fedc253cce43d1ba3530818f5a4799
+  description: 'Blue Hunter: fights in range, chases what it sees, searches where it lost sight, otherwise patrols.'
+  references:
+    version: 2
+    RefIds:
+    - rid: 3241973905894408232
+      type: {class: Selector, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: b5fedc253cce43d1ba3530818f5a4799
+        position: {x: 1440.75, y: 0}
+        childGuids:
+        - 0e3b2e18779f423484d5e64853a52fdd
+        - f75c2761850147239551943397a756ac
+        - cecd5ad98fbf41e6ae3340afe445e77b
+        - 22d6492c94804e3ca12a02dd0cd8ff0a
+        breakpoint: 0
+        title: Hunter
+        comment: Left branches interrupt the ones to their right
+    - rid: 3241973905894408233
+      type: {class: Sequence, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: 0e3b2e18779f423484d5e64853a52fdd
+        position: {x: 331.5, y: 110}
+        childGuids:
+        - a9b0bccde74c467db44f19f1d43ffdb4
+        - 8bd07925bbc94d519460589fd878fc73
+        - 1267f35d7a55455a9c3504db6b3034b4
+        breakpoint: 0
+        title: Fight
+        comment: 'Opponent in sight and in range: aim, and shoot when the cooldown allows'
+        recheckConditions: 1
+        resumeAfterInterrupt: 0
+    - rid: 3241973905894408234
+      type: {class: CanSeeTarget, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: a9b0bccde74c467db44f19f1d43ffdb4
+        position: {x: 0, y: 220}
+        childGuids: []
+        breakpoint: 0
+        title: 
+        comment: 
+    - rid: 3241973905894408235
+      type: {class: IsTargetInRange, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: 8bd07925bbc94d519460589fd878fc73
+        position: {x: 204, y: 220}
+        childGuids: []
+        breakpoint: 0
+        title: 
+        comment: 
+        range: 16
+    - rid: 3241973905894408236
+      type: {class: Selector, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: 1267f35d7a55455a9c3504db6b3034b4
+        position: {x: 663, y: 220}
+        childGuids:
+        - 13c2e7b6467842578a18e526ae4da361
+        - b9fd3811971c4bc78e4443f40e0e97fe
+        breakpoint: 0
+        title: Fire Or Aim
+        comment: 
+    - rid: 3241973905894408237
+      type: {class: Cooldown, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: 13c2e7b6467842578a18e526ae4da361
+        position: {x: 510, y: 330}
+        childGuids:
+        - a7aeb23bc81043e390ea4c12be642c90
+        breakpoint: 0
+        title: Fire Interval
+        comment: 
+        seconds: 0.5
+    - rid: 3241973905894408238
+      type: {class: Sequence, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: a7aeb23bc81043e390ea4c12be642c90
+        position: {x: 510, y: 440}
+        childGuids:
+        - d5383523fd354271836634a2dd27871e
+        - 32aba60523cc403b89ca81bd701dad4b
+        breakpoint: 0
+        title: Shoot
+        comment: Get the view on the target (or nearly), then press the Attack action
+        recheckConditions: 1
+        resumeAfterInterrupt: 0
+    - rid: 3241973905894408239
+      type: {class: AimAtTarget, ns: AIToolkit.Simulation, asm: AIToolkit.Simulator}
+      data:
+        guid: d5383523fd354271836634a2dd27871e
+        position: {x: 408, y: 550}
+        childGuids: []
+        breakpoint: 0
+        title: Line Up
+        comment: 
+        keepAiming: 0
+        timeout: 0.6
+    - rid: 3241973905894408240
+      type: {class: PressAction, ns: AIToolkit.Simulation, asm: AIToolkit.Simulator}
+      data:
+        guid: 32aba60523cc403b89ca81bd701dad4b
+        position: {x: 612, y: 550}
+        childGuids: []
+        breakpoint: 0
+        title: Fire
+        comment: 
+        holdSeconds: 0
+        action: Attack
+    - rid: 3241973905894408241
+      type: {class: AimAtTarget, ns: AIToolkit.Simulation, asm: AIToolkit.Simulator}
+      data:
+        guid: b9fd3811971c4bc78e4443f40e0e97fe
+        position: {x: 816, y: 330}
+        childGuids: []
+        breakpoint: 0
+        title: Aim
+        comment: 
+        keepAiming: 1
+        timeout: 0
+    - rid: 3241973905894408242
+      type: {class: Sequence, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: f75c2761850147239551943397a756ac
+        position: {x: 1173, y: 110}
+        childGuids:
+        - ba378e9df0da42f98bdde2b332e35f3f
+        - 6fcf3b48c5c44fefad066fa89614a297
+        breakpoint: 0
+        title: Chase
+        comment: 
+        recheckConditions: 1
+        resumeAfterInterrupt: 0
+    - rid: 3241973905894408243
+      type: {class: CanSeeTarget, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: ba378e9df0da42f98bdde2b332e35f3f
+        position: {x: 1020, y: 220}
+        childGuids: []
+        breakpoint: 0
+        title: 
+        comment: 
+    - rid: 3241973905894408244
+      type: {class: Parallel, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: 6fcf3b48c5c44fefad066fa89614a297
+        position: {x: 1326, y: 220}
+        childGuids:
+        - c72f22acb65f40cd9ddd23d488570373
+        - b989f38abca64eb3afa0b38da9f8bfd2
+        breakpoint: 0
+        title: Sprint After It
+        comment: 
+        successPolicy: 1
+    - rid: 3241973905894408245
+      type: {class: ChaseTarget, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: c72f22acb65f40cd9ddd23d488570373
+        position: {x: 1224, y: 330}
+        childGuids: []
+        breakpoint: 0
+        title: 
+        comment: 
+        stopDistance: 8
+    - rid: 3241973905894408246
+      type: {class: PressAction, ns: AIToolkit.Simulation, asm: AIToolkit.Simulator}
+      data:
+        guid: b989f38abca64eb3afa0b38da9f8bfd2
+        position: {x: 1428, y: 330}
+        childGuids: []
+        breakpoint: 0
+        title: Hold Sprint
+        comment: 
+        holdSeconds: -1
+        action: Sprint
+    - rid: 3241973905894408247
+      type: {class: Sequence, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: cecd5ad98fbf41e6ae3340afe445e77b
+        position: {x: 1938, y: 110}
+        childGuids:
+        - 3eefa42e92334bc9bc203c2fdd0e8e11
+        - 38acf00efe65431987d576ec1771444f
+        - 049fcda1034a4350a9db37ef3bfc0334
+        - 6e68d555cdcd405e9015e3a395da17c6
+        breakpoint: 0
+        title: Investigate
+        comment: 'Lost sight: go where it was last seen and look around'
+        recheckConditions: 1
+        resumeAfterInterrupt: 0
+    - rid: 3241973905894408248
+      type: {class: HasBlackboardKey, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: 3eefa42e92334bc9bc203c2fdd0e8e11
+        position: {x: 1632, y: 220}
+        childGuids: []
+        breakpoint: 0
+        title: Has Lead?
+        comment: 
+        key: LastKnownPosition
+    - rid: 3241973905894408249
+      type: {class: MoveToBlackboardPosition, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: 38acf00efe65431987d576ec1771444f
+        position: {x: 1836, y: 220}
+        childGuids: []
+        breakpoint: 0
+        title: Go To Last Seen
+        comment: 
+        key: LastKnownPosition
+        run: 1
+    - rid: 3241973905894408250
+      type: {class: LookAround, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: 049fcda1034a4350a9db37ef3bfc0334
+        position: {x: 2040, y: 220}
+        childGuids: []
+        breakpoint: 0
+        title: 
+        comment: 
+        duration: 2.5
+        sweepAngle: 120
+    - rid: 3241973905894408251
+      type: {class: ClearBlackboardKey, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: 6e68d555cdcd405e9015e3a395da17c6
+        position: {x: 2244, y: 220}
+        childGuids: []
+        breakpoint: 0
+        title: Give Up
+        comment: 
+        key: LastKnownPosition
+    - rid: 3241973905894408252
+      type: {class: Sequence, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: 22d6492c94804e3ca12a02dd0cd8ff0a
+        position: {x: 2550, y: 110}
+        childGuids:
+        - e28971d385cc4d95bfd7ce0272336d10
+        - d35a84a4fca04820955f7e02d89ee7e7
+        breakpoint: 0
+        title: Patrol
+        comment: 
+        recheckConditions: 1
+        resumeAfterInterrupt: 0
+    - rid: 3241973905894408253
+      type: {class: PatrolToNextWaypoint, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: e28971d385cc4d95bfd7ce0272336d10
+        position: {x: 2448, y: 220}
+        childGuids: []
+        breakpoint: 0
+        title: 
+        comment: 
+        run: 0
+    - rid: 3241973905894408254
+      type: {class: Wait, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: d35a84a4fca04820955f7e02d89ee7e7
+        position: {x: 2652, y: 220}
+        childGuids: []
+        breakpoint: 0
+        title: 
+        comment: 
+        duration: 1
+        randomDeviation: 0
