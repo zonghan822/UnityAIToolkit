@@ -25,9 +25,9 @@ namespace AIToolkit {
         public float tickRate = 0f;
 
         [Header("Movement")]
-        [Tooltip("Replaced by the character's own move speed when a component on it provides stats (IAICharacterStats, e.g. the class system's Character).")]
+        [Tooltip("Replaced by the character's own move speed when a component on it provides stats (IAICharacterStats, e.g. from a stats or class system).")]
         public float walkSpeed = 2f;
-        [Tooltip("Replaced by the character's own run speed when a component on it provides stats (IAICharacterStats, e.g. the class system's Character).")]
+        [Tooltip("Replaced by the character's own run speed when a component on it provides stats (IAICharacterStats, e.g. from a stats or class system).")]
         public float runSpeed = 4.5f;
         [Tooltip("Degrees per second")]
         public float turnSpeed = 540f;
@@ -37,7 +37,7 @@ namespace AIToolkit {
         [Tooltip("Cross NavMesh Links (gaps, ledges, low walls) with a jump arc instead of the NavMeshAgent's straight slide. Needs a NavMeshAgent.")]
         public bool jumpAcrossLinks = true;
         [Tooltip("How high it jumps (metres above where it takes off), like the player's Jump Height. " +
-                 "Replaced by the character's own jump height when a component on it provides one (IAICharacterStats, e.g. the class system's Character).")]
+                 "Replaced by the character's own jump height when a component on it provides one (IAICharacterStats, e.g. from a stats or class system).")]
         [Min(0f)] public float jumpHeight = 1.2f;
         [Tooltip("Pulls it back down, like the player's Gravity (theirs is -15). Sets how long a jump lasts.")]
         public float jumpGravity = -15f;
@@ -230,6 +230,31 @@ namespace AIToolkit {
 
 
         // --------PERCEPTION-------
+
+        //Being hit: the direction the last hit came from (from the agent toward its source, flat), and when.
+        //Only the direction is known, not where the attacker is. Behavior tree nodes decide what to do about it
+        //(Was Hit Recently, Face Hit Direction, the Seconds Since Hit utility input).
+        public Vector3 LastHitDirection { get; private set; }
+        public float LastHitTime { get; private set; } = float.NegativeInfinity;
+        public float SecondsSinceHit => Time.time - LastHitTime;
+
+        //Game code calls this when the agent takes damage, with the direction the hit came from (e.g. minus a bullet's
+        //travel direction). It only records the hit (and writes the direction to the blackboard as Hit Direction);
+        //the toolkit doesn't know how damage works, and the tree decides how to react.
+        public void NoticeHitFrom(Vector3 direction) {
+            direction.y = 0f;
+            if (!isActiveAndEnabled || direction.sqrMagnitude < 0.0001f) return;
+            LastHitDirection = direction.normalized;
+            LastHitTime = Time.time;
+            Blackboard?.Set(BBKeys.HitDirection, LastHitDirection);
+            Trace?.AddEvent(AIEventType.Custom, TargetVisible ? "Hit" : "Hit from out of sight");
+        }
+
+        //Forgets the last hit, e.g. once a node has reacted to it
+        public void ForgetHit() {
+            LastHitTime = float.NegativeInfinity;
+            Blackboard?.Remove(BBKeys.HitDirection);
+        }
 
         private void UpdatePerception() {
             bool visible = false;

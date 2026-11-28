@@ -26,7 +26,7 @@ Built for my team's student game project, where it runs the enemies, and also us
 **Utility AI**
 - `Utility Selector` scores its children and runs the best one, with a rescore interval, commitment bonus
   (to stop flip-flopping) and a minimum score.
-- Each option is a `Utility Score` made of **considerations**: an input (distance, line of sight, blackboard values,
+- Each option is a `Utility Score` made of **considerations**: an input (distance, line of sight, distance to cover, time since hit, blackboard values,
   or any **custom input** from game code) mapped between Min and Max through a response curve, combined by
   Multiply / Average / Lowest / Highest.
 - Game code adds inputs with `UtilityInputs.Register("Ammo %", agent => ...)`, so the toolkit never needs to know
@@ -48,8 +48,8 @@ Built for my team's student game project, where it runs the enemies, and also us
 |---|---|
 | Composite | Selector, Sequence, Parallel |
 | Decorator | Inverter, Always Succeed, Repeat, Cooldown, Time Limit |
-| Condition | Can See Target, Is Target In Range, Has Blackboard Key, Check Blackboard Bool, Random Chance |
-| Action | Patrol To Next Waypoint, Chase Target, Move To Blackboard Position, Keep Distance, Take Cover, Attack Target, Face Target, Look Around, Jump, Wait, Say, Send Message, Set / Clear Blackboard values, Debug Log |
+| Condition | Can See Target, Is Target In Range, Has Blackboard Key, Check Blackboard Bool, Random Chance, Was Hit Recently |
+| Action | Patrol To Next Waypoint, Chase Target, Move To Blackboard Position, Keep Distance, Take Cover, Attack Target, Face Target, Face Hit Direction, Forget Hit, Look Around, Jump, Wait, Say, Send Message, Set / Clear Blackboard values, Debug Log |
 | Animator | Set Bool, Set Float, Set Trigger |
 | Utility | Utility Selector, Utility Score |
 | Subtree | Run Subtree |

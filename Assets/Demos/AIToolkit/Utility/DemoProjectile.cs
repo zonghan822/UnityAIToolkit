@@ -2,7 +2,8 @@ using UnityEngine;
 
 namespace AIToolkit.Demo {
 
-    //A small ball that flies straight, damages the first DemoHealth it touches (never its owner's), and stops at walls
+    //A small ball that flies straight, damages the first DemoHealth it touches (never its owner's, and telling it which
+    //way the ball was flying), and stops at walls
     public class DemoProjectile : MonoBehaviour {
         private const float Radius = 0.12f;
         private const float Lifetime = 3f;
@@ -45,7 +46,7 @@ namespace AIToolkit.Demo {
 
             if (nearest.HasValue) {
                 DemoHealth health = nearest.Value.collider.GetComponentInParent<DemoHealth>();
-                if (health != null) health.TakeDamage(m_damage);
+                if (health != null) health.TakeDamage(m_damage, m_velocity);
                 Destroy(gameObject);
                 return;
             }

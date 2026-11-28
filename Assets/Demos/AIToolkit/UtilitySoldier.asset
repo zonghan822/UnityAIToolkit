@@ -22,8 +22,6 @@ MonoBehaviour:
   - rid: 3241973993932062726
   - rid: 3241973993932062727
   - rid: 3241973993932062728
-  - rid: 3241973993932062729
-  - rid: 3241973993932062730
   - rid: 3241973993932062731
   - rid: 3241973993932062732
   - rid: 3241973993932062733
@@ -34,8 +32,21 @@ MonoBehaviour:
   - rid: 3241973993932062738
   - rid: 3241973993932062739
   - rid: 3241973993932062740
+  - rid: 3241973993932062741
+  - rid: 3241973993932062742
+  - rid: 3241973993932062743
+  - rid: 3241973993932062744
+  - rid: 3241973993932062745
+  - rid: 3241973993932062746
+  - rid: 3241973993932062747
+  - rid: 3241973993932062748
+  - rid: 3241973993932062749
+  - rid: 3241973993932062750
+  - rid: 3241973993932062751
+  - rid: 3241973993932062752
+  - rid: 3241973993932062753
   rootGuid: 9f414fdad50147c9b46bf045a2ab67a4
-  description: 'Utility demo soldier: scores Attack, Reload, Flee, Heal and Search every moment and does the best one. Patrols when none of them is worth doing.'
+  description: 'Utility demo soldier: scores Attack, Reload, Duck Into Cover, React To Hit, Heal and Search every moment and does the best one. Patrols when none of them is worth doing.'
   references:
     version: 2
     RefIds:
@@ -43,7 +54,7 @@ MonoBehaviour:
       type: {class: Selector, ns: AIToolkit, asm: AIToolkit}
       data:
         guid: 9f414fdad50147c9b46bf045a2ab67a4
-        position: {x: 1198.5, y: 0}
+        position: {x: 1504.5, y: 0}
         childGuids:
         - 516cc2d09f07437d96e2389c499a1e91
         - aaa40b771c9e4ca9b071a123f39a2df6
@@ -54,11 +65,12 @@ MonoBehaviour:
       type: {class: UtilitySelector, ns: AIToolkit, asm: AIToolkit}
       data:
         guid: 516cc2d09f07437d96e2389c499a1e91
-        position: {x: 663, y: 110}
+        position: {x: 867, y: 110}
         childGuids:
         - 8619a0776f564348acebd9efe8be972a
         - d435a25eedc441128a48e93e6ecc1a79
-        - 7cc721b55ea948de96a5677e2e232bb8
+        - 85d5e826935c4031b959f11b3e3adfc1
+        - 0d1d8af118aa41d2bdb4b7ac5104a3d3
         - f7d9d5859ed946548a670296ff6c964f
         - d824d3156db04e7ebbd3a92b5dc2e6c7
         breakpoint: 0
@@ -72,7 +84,7 @@ MonoBehaviour:
       type: {class: UtilityScore, ns: AIToolkit, asm: AIToolkit}
       data:
         guid: 8619a0776f564348acebd9efe8be972a
-        position: {x: 100, y: 220}
+        position: {x: 102, y: 220}
         childGuids:
         - b2ff798612bc4acb9e7ae912d5b53b14
         breakpoint: 0
@@ -204,6 +216,7 @@ MonoBehaviour:
         comment: 
         windUp: 0.15
         sendTo: 1
+        stopToAttack: 1
     - rid: 3241973993932062726
       type: {class: FaceTarget, ns: AIToolkit, asm: AIToolkit}
       data:
@@ -307,114 +320,11 @@ MonoBehaviour:
         comment: 
         message: OnAIReload
         duration: 1.6
-    - rid: 3241973993932062729
-      type: {class: UtilityScore, ns: AIToolkit, asm: AIToolkit}
-      data:
-        guid: 7cc721b55ea948de96a5677e2e232bb8
-        position: {x: 610, y: 220}
-        childGuids:
-        - df8cc376884d4e93b3dcf4c364ebf0c4
-        breakpoint: 0
-        title: Flee
-        comment: Badly hurt while the player can see it
-        weight: 0.9
-        combine: 0
-        considerations:
-        - label: Hurt
-          input: 7
-          key: Health %
-          value: 1
-          min: 0
-          max: 1
-          curve:
-            serializedVersion: 2
-            m_Curve:
-            - serializedVersion: 3
-              time: 0
-              value: 1
-              inSlope: 0
-              outSlope: -0.49999997
-              tangentMode: 69
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 0.4
-              value: 0.8
-              inSlope: -0.49999997
-              outSlope: -2.1666667
-              tangentMode: 69
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 0.7
-              value: 0.15
-              inSlope: -2.1666667
-              outSlope: 0
-              tangentMode: 69
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 1
-              value: 0.15
-              inSlope: -0
-              outSlope: 0
-              tangentMode: 69
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-        - label: Exposed
-          input: 8
-          key: 
-          value: 1
-          min: 0
-          max: 1
-          curve:
-            serializedVersion: 2
-            m_Curve:
-            - serializedVersion: 3
-              time: 0
-              value: 0.3
-              inSlope: 0
-              outSlope: 0.7
-              tangentMode: 69
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 1
-              value: 1
-              inSlope: 0.7
-              outSlope: 0
-              tangentMode: 69
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-    - rid: 3241973993932062730
-      type: {class: TakeCover, ns: AIToolkit, asm: AIToolkit}
-      data:
-        guid: df8cc376884d4e93b3dcf4c364ebf0c4
-        position: {x: 610, y: 330}
-        childGuids: []
-        breakpoint: 0
-        title: Run To Cover
-        comment: 
-        searchRadius: 10
-        directions: 24
-        run: 1
     - rid: 3241973993932062731
       type: {class: UtilityScore, ns: AIToolkit, asm: AIToolkit}
       data:
         guid: f7d9d5859ed946548a670296ff6c964f
-        position: {x: 816, y: 220}
+        position: {x: 1224, y: 220}
         childGuids:
         - 93a917cbac2c4f4fa042d445db353b49
         breakpoint: 0
@@ -553,7 +463,7 @@ MonoBehaviour:
       type: {class: MoveToBlackboardPosition, ns: AIToolkit, asm: AIToolkit}
       data:
         guid: 93a917cbac2c4f4fa042d445db353b49
-        position: {x: 816, y: 330}
+        position: {x: 1224, y: 330}
         childGuids: []
         breakpoint: 0
         title: Go To Pack
@@ -564,7 +474,7 @@ MonoBehaviour:
       type: {class: UtilityScore, ns: AIToolkit, asm: AIToolkit}
       data:
         guid: d824d3156db04e7ebbd3a92b5dc2e6c7
-        position: {x: 1224, y: 220}
+        position: {x: 1632, y: 220}
         childGuids:
         - f49c6fbf553648f389f628a4b06486d7
         breakpoint: 0
@@ -637,7 +547,7 @@ MonoBehaviour:
       type: {class: Sequence, ns: AIToolkit, asm: AIToolkit}
       data:
         guid: f49c6fbf553648f389f628a4b06486d7
-        position: {x: 1224, y: 330}
+        position: {x: 1632, y: 330}
         childGuids:
         - 2920f42a23d446f588387bd96213bffa
         - 623f525e29444d4cb32fd6e9a23f4588
@@ -651,7 +561,7 @@ MonoBehaviour:
       type: {class: MoveToBlackboardPosition, ns: AIToolkit, asm: AIToolkit}
       data:
         guid: 2920f42a23d446f588387bd96213bffa
-        position: {x: 1020, y: 440}
+        position: {x: 1428, y: 440}
         childGuids: []
         breakpoint: 0
         title: Go To Last Seen
@@ -662,7 +572,7 @@ MonoBehaviour:
       type: {class: LookAround, ns: AIToolkit, asm: AIToolkit}
       data:
         guid: 623f525e29444d4cb32fd6e9a23f4588
-        position: {x: 1224, y: 440}
+        position: {x: 1632, y: 440}
         childGuids: []
         breakpoint: 0
         title: Look Around
@@ -673,7 +583,7 @@ MonoBehaviour:
       type: {class: ClearBlackboardKey, ns: AIToolkit, asm: AIToolkit}
       data:
         guid: 18ee257a2e114f13a3ba7d2b463a6935
-        position: {x: 1428, y: 440}
+        position: {x: 1836, y: 440}
         childGuids: []
         breakpoint: 0
         title: Give Up
@@ -683,7 +593,7 @@ MonoBehaviour:
       type: {class: Sequence, ns: AIToolkit, asm: AIToolkit}
       data:
         guid: aaa40b771c9e4ca9b071a123f39a2df6
-        position: {x: 1734, y: 110}
+        position: {x: 2142, y: 110}
         childGuids:
         - 8c953b227b8441bb9338c7026acaa651
         - 2de989e1c509488e83a29b88bc9688c2
@@ -696,7 +606,7 @@ MonoBehaviour:
       type: {class: PatrolToNextWaypoint, ns: AIToolkit, asm: AIToolkit}
       data:
         guid: 8c953b227b8441bb9338c7026acaa651
-        position: {x: 1632, y: 220}
+        position: {x: 2040, y: 220}
         childGuids: []
         breakpoint: 0
         title: 
@@ -706,10 +616,328 @@ MonoBehaviour:
       type: {class: Wait, ns: AIToolkit, asm: AIToolkit}
       data:
         guid: 2de989e1c509488e83a29b88bc9688c2
-        position: {x: 1836, y: 220}
+        position: {x: 2244, y: 220}
         childGuids: []
         breakpoint: 0
         title: Pause
         comment: 
         duration: 1
         randomDeviation: 0
+    - rid: 3241973993932062741
+      type: {class: UtilityScore, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: 85d5e826935c4031b959f11b3e3adfc1
+        position: {x: 765, y: 220}
+        childGuids:
+        - 1e67ff21e6b54614b054fc306e33510e
+        breakpoint: 0
+        title: Duck Into Cover
+        comment: 'Hurt, exposed, and cover is a few steps away: duck behind it, shooting'
+        weight: 1.1
+        combine: 0
+        considerations:
+        - label: Hurt
+          input: 7
+          key: Health %
+          value: 1
+          min: 0.3
+          max: 0.7
+          curve:
+            serializedVersion: 2
+            m_Curve:
+            - serializedVersion: 3
+              time: 0
+              value: 1
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 1
+              value: 0
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+        - label: Exposed
+          input: 8
+          key: 
+          value: 1
+          min: 0
+          max: 1
+          curve:
+            serializedVersion: 2
+            m_Curve:
+            - serializedVersion: 3
+              time: 0
+              value: 0
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 1
+              value: 1
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+        - label: Cover Close
+          input: 9
+          key: 
+          value: 1
+          min: 0
+          max: 5
+          curve:
+            serializedVersion: 2
+            m_Curve:
+            - serializedVersion: 3
+              time: 0
+              value: 1
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 0.5
+              value: 1
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 1
+              value: 0
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+    - rid: 3241973993932062742
+      type: {class: Parallel, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: 1e67ff21e6b54614b054fc306e33510e
+        position: {x: 765, y: 330}
+        childGuids:
+        - 0c4df471ecbc49d0b6da4d6fcc1a52c4
+        - 70f6f7b8c98247a9977d704cf0bae2b9
+        breakpoint: 0
+        title: Duck Shooting
+        comment: Done when it reaches cover; keeps firing until then
+        successPolicy: 1
+    - rid: 3241973993932062743
+      type: {class: TakeCover, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: 0c4df471ecbc49d0b6da4d6fcc1a52c4
+        position: {x: 612, y: 440}
+        childGuids: []
+        breakpoint: 0
+        title: Duck Into Cover
+        comment: 
+        searchRadius: 5
+        directions: 24
+        prefer: 1
+        faceTarget: 1
+        run: 1
+    - rid: 3241973993932062744
+      type: {class: Repeat, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: 70f6f7b8c98247a9977d704cf0bae2b9
+        position: {x: 918, y: 440}
+        childGuids:
+        - 637528f09aec47acb81a75df61f9cefb
+        breakpoint: 0
+        title: Keep Firing
+        comment: 
+        count: -1
+        stopOnFailure: 0
+    - rid: 3241973993932062745
+      type: {class: Sequence, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: 637528f09aec47acb81a75df61f9cefb
+        position: {x: 918, y: 550}
+        childGuids:
+        - b69e48107fc04bf899b04fd8d3982ae8
+        - b7f0b9cb9fec4fe1851b92e3bb389d58
+        breakpoint: 0
+        title: Fire If Seen
+        comment: 
+        recheckConditions: 1
+        resumeAfterInterrupt: 0
+    - rid: 3241973993932062746
+      type: {class: CanSeeTarget, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: b69e48107fc04bf899b04fd8d3982ae8
+        position: {x: 816, y: 660}
+        childGuids: []
+        breakpoint: 0
+        title: 
+        comment: 
+    - rid: 3241973993932062747
+      type: {class: Cooldown, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: b7f0b9cb9fec4fe1851b92e3bb389d58
+        position: {x: 1020, y: 660}
+        childGuids:
+        - ed949dc00f1c4071b9245cc21453f10a
+        breakpoint: 0
+        title: Fire Interval
+        comment: 
+        seconds: 0.35
+    - rid: 3241973993932062748
+      type: {class: AttackTarget, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: ed949dc00f1c4071b9245cc21453f10a
+        position: {x: 1020, y: 770}
+        childGuids: []
+        breakpoint: 0
+        title: Shoot On The Move
+        comment: 
+        windUp: 0
+        sendTo: 1
+        stopToAttack: 0
+    - rid: 3241973993932062749
+      type: {class: UtilityScore, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: 0d1d8af118aa41d2bdb4b7ac5104a3d3
+        position: {x: 1700, y: 220}
+        childGuids:
+        - 4faa42cb687f4cc48f7de398d14c406e
+        breakpoint: 0
+        title: React To Hit
+        comment: 'Hit by something it can not see: turn the way the hit came from (direction only) and look'
+        weight: 0.8
+        combine: 0
+        considerations:
+        - label: Just Hit
+          input: 10
+          key: 
+          value: 1
+          min: 0
+          max: 4
+          curve:
+            serializedVersion: 2
+            m_Curve:
+            - serializedVersion: 3
+              time: 0
+              value: 1
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 0.6
+              value: 1
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 1
+              value: 0
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+        - label: Can't See Player
+          input: 2
+          key: 
+          value: 1
+          min: 0
+          max: 1
+          curve:
+            serializedVersion: 2
+            m_Curve:
+            - serializedVersion: 3
+              time: 0
+              value: 1
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 1
+              value: 0
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+    - rid: 3241973993932062750
+      type: {class: Sequence, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: 4faa42cb687f4cc48f7de398d14c406e
+        position: {x: 1700, y: 330}
+        childGuids:
+        - 4fc9bc2d3968474691954101ae6d48f6
+        - 710b871b8a0e403fb3e9170b9765969f
+        - e4d72f3ac8af443495fcac7a768b74de
+        breakpoint: 0
+        title: Turn And Look
+        comment: ''
+    - rid: 3241973993932062751
+      type: {class: FaceHitDirection, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: 4fc9bc2d3968474691954101ae6d48f6
+        position: {x: 1580, y: 440}
+        childGuids: []
+        breakpoint: 0
+        title: Face Hit Direction
+        comment: ''
+    - rid: 3241973993932062752
+      type: {class: LookAround, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: 710b871b8a0e403fb3e9170b9765969f
+        position: {x: 1700, y: 440}
+        childGuids: []
+        breakpoint: 0
+        title: Look That Way
+        comment: ''
+        duration: 2
+        sweepAngle: 90
+    - rid: 3241973993932062753
+      type: {class: ForgetHit, ns: AIToolkit, asm: AIToolkit}
+      data:
+        guid: e4d72f3ac8af443495fcac7a768b74de
+        position: {x: 1820, y: 440}
+        childGuids: []
+        breakpoint: 0
+        title: Done Reacting
+        comment: ''

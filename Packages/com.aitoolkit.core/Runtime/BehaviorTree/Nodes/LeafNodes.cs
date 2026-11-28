@@ -8,6 +8,7 @@ namespace AIToolkit {
         public const string Target = "Target";
         public const string TargetVisible = "TargetVisible";
         public const string LastKnownPosition = "LastKnownPosition";
+        public const string HitDirection = "HitDirection";   //Vector3: the way the last hit came from (AIAgent.NoticeHitFrom)
     }
 
     // =====================================================================

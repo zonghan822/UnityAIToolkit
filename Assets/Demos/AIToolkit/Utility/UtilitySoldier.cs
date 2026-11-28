@@ -10,7 +10,7 @@ namespace AIToolkit.Demo {
     //  "Health Pack Ready"  1 while the health pack can be picked up, else 0
     //  "Pack Distance"      metres to the health pack
     //It also writes the pack's position to the blackboard ("HealthPack") for the Heal option to walk to, and shows
-    //every option's live score above its head.
+    //its health and ammo above its head (its option scores are in the AI Debugger, with Scores on).
     [RequireComponent(typeof(AIAgent), typeof(DemoHealth))]
     public class UtilitySoldier : MonoBehaviour {
         public const string HealthInput = "Health %";
@@ -70,6 +70,13 @@ namespace AIToolkit.Demo {
             m_spawnRotation = transform.rotation;
             Ammo = magazine;
             m_health.Died += OnDied;
+            m_health.Damaged += OnDamaged;
+        }
+
+        //Shot: tell the agent which way the ball came from (only the direction, not where the shooter is).
+        //The tree's React To Hit option turns it that way (Face Hit Direction)
+        private void OnDamaged() {
+            if (!m_health.IsDead) m_agent.NoticeHitFrom(-m_health.LastHitDirection);
         }
 
         private void Start() => RememberHealthPack();
@@ -147,38 +154,18 @@ namespace AIToolkit.Demo {
 
         // --------LABEL-------
 
-        //Health, ammo and every option's live score above the soldier, the chosen one marked
+        //Health and ammo above the soldier. Its option scores are in the AI Debugger (turn on Scores)
         private void OnGUI() {
             Camera cam = Camera.main;
             if (cam == null || m_health.IsDead) return;
             Vector3 screen = cam.WorldToScreenPoint(transform.position + Vector3.up * 2.4f);
             if (screen.z < 0f) return;
 
-            if (m_label == null) m_label = new GUIStyle(GUI.skin.box) { richText = true, alignment = TextAnchor.UpperLeft, fontSize = 13 };
+            if (m_label == null) m_label = new GUIStyle(GUI.skin.box) { richText = true, alignment = TextAnchor.MiddleCenter, fontSize = 13 };
 
-            var text = new System.Text.StringBuilder();
-            text.Append($"<b>HP {m_health.Current}/{m_health.maxHealth}   Ammo {(Reloading ? "reloading" : $"{Ammo}/{magazine}")}</b>");
-
-            UtilitySelector selector = FindSelector();
-            if (selector != null) {
-                for (int i = 0; i < selector.children.Count; i++) {
-                    string option = selector.children[i] is UtilityScore score ? score.OptionName : selector.children[i].DisplayName;
-                    bool chosen = selector.CurrentIndex == i && selector.state == NodeState.Running;
-                    string line = $"{option,-12} {selector.ScoreOf(i):0.00}";
-                    text.Append(chosen ? $"\n<color=#7CFC00><b>▶ {line}</b></color>" : $"\n   {line}");
-                }
-            }
-
-            Vector2 size = m_label.CalcSize(new GUIContent(text.ToString()));
-            GUI.Box(new Rect(screen.x - size.x * 0.5f, Screen.height - screen.y - size.y, size.x, size.y), text.ToString(), m_label);
-        }
-
-        private UtilitySelector FindSelector() {
-            if (m_agent.Runner == null) return null;
-            foreach (BTNode node in m_agent.Runner.Nodes) {
-                if (node is UtilitySelector selector) return selector;
-            }
-            return null;
+            string text = $"<b>HP {m_health.Current}/{m_health.maxHealth}   Ammo {(Reloading ? "reloading" : $"{Ammo}/{magazine}")}</b>";
+            Vector2 size = m_label.CalcSize(new GUIContent(text));
+            GUI.Box(new Rect(screen.x - size.x * 0.5f, Screen.height - screen.y - size.y, size.x, size.y), text, m_label);
         }
     }
 }

@@ -32,8 +32,13 @@ namespace AIToolkit {
         HasBlackboardKey,   //1 if the key exists, else 0
         Random,             //0-1, rolled every time it's scored
         Custom,             //a value from game code, see UtilityInputs.Register
-        LineOfSight         //1 while nothing blocks the line between the agent and its target, whichever way either faces
+        LineOfSight,        //1 while nothing blocks the line between the agent and its target, whichever way either faces
                             //(the target could shoot it), else 0. Unlike Target Visible, ignores the agent's vision cone.
+        CoverDistance,      //metres to the closest spot the target can't see, searched out to Max; very far when there
+                            //is none (or no target). With a falling curve: "cover is a few steps away". Pairs with
+                            //Take Cover set to Nearest.
+        SecondsSinceHit     //seconds since the agent was last hit (AIAgent.NoticeHitFrom); very large if never, or after
+                            //Forget Hit. With a falling curve: "just got shot". Pairs with Face Hit Direction.
     }
 
     public enum UtilityCombine {
@@ -93,6 +98,8 @@ namespace AIToolkit {
                 case UtilityInput.Random: return UnityEngine.Random.value;
                 case UtilityInput.Custom: return UtilityInputs.Read(key, agent);
                 case UtilityInput.LineOfSight: return agent != null && agent.HasClearLineToTarget ? 1f : 0f;
+                case UtilityInput.CoverDistance: return TakeCover.NearestCoverDistance(agent, max > min ? max : 10f);
+                case UtilityInput.SecondsSinceHit: return agent != null ? agent.SecondsSinceHit : float.PositiveInfinity;
                 default: return 0f;
             }
         }
